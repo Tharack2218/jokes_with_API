@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Joke Generator</title>
+</head>
+<body>
+    <h1>🤣 Choose a Joke Category</h1>
+
+    <form action="/get-joke" method="POST">
+        <label for="category">Select a category:</label>
+        <select name="category" id="category">
+            <option value="Any">Any</option>
+            <option value="Programming">Programming</option>
+            <option value="Dark">Dark</option>
+            <option value="Pun">Pun</option>
+            <option value="Spooky">Spooky</option>
+            <option value="Christmas">Christmas</option>
+        </select>
+        <button type="submit">Get Joke</button>
+    </form>
+
+    <% if (joke) { %>
+        <hr>
+        <h2>Here's your joke:</h2>
+        <% if (joke.type === 'single') { %>
+            <p><%= joke.joke %></p>
+        <% } else { %>
+            <p><strong>Setup:</strong> <%= joke.setup %></p>
+            <p><strong>Delivery:</strong> <%= joke.delivery %></p>
+        <% } %>
+    <% } %>
+</body>
+</html>
